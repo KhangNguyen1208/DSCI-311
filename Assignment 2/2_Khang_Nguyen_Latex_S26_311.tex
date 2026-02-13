@@ -1,0 +1,122 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{geometry}
+
+\geometry{margin=1in}
+
+\title{Assignment 2\\DSCI 311 - Statistical Machine Learning 2}
+\author{Khang Nguyen}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section*{Activity 1: Quadratic Functional}
+\subsection*{Problem Statement}
+
+Let $A$ be an $m \times m$ symmetric positive-semidefinite matrix over $\mathbb{R}$, and let $\mathbf{x}, \mathbf{b} \in \mathbb{R}^m$ where $\mathbf{x}$ and $\mathbf{b}$ are column vectors. $A$ and $\mathbf{b}$ are given. Consider the quadratic functional:
+\begin{equation*}
+E(\mathbf{x}) = \frac{1}{2}\mathbf{x}^T A \mathbf{x} - \mathbf{x}^T \mathbf{b}
+\end{equation*}
+where ${}^T$ denotes the transpose operation.
+
+\subsection*{Part (i): Find the Minimum of $E(\mathbf{x})$}
+
+\subsubsection*{Derivation}
+
+To find the minimum of $E(\mathbf{x})$, we compute the gradient with respect to $\mathbf{x}$ and set it equal to zero:
+\begin{align*}
+\nabla_{\mathbf{x}} E(\mathbf{x}) &= \nabla_{\mathbf{x}} \left[\frac{1}{2}\mathbf{x}^T A \mathbf{x} - \mathbf{x}^T \mathbf{b}\right] = \frac{1}{2}\nabla_{\mathbf{x}} (\mathbf{x}^T A \mathbf{x}) - \nabla_{\mathbf{x}} (\mathbf{x}^T \mathbf{b})
+\end{align*}
+
+Using the identities $\nabla_{\mathbf{x}} (\mathbf{x}^T A \mathbf{x}) = (A + A^T)\mathbf{x}$ and $\nabla_{\mathbf{x}} (\mathbf{x}^T \mathbf{b}) = \mathbf{b}$ while $A$ is symmetric ($A = A^T$):
+\begin{equation*}
+\nabla_{\mathbf{x}} E(\mathbf{x}) = \frac{1}{2}(A + A^T)\mathbf{x} - \mathbf{b} = \frac{1}{2}(2A)\mathbf{x} - \mathbf{b} = A\mathbf{x} - \mathbf{b}
+\end{equation*}
+
+The gradient equal to zero at the critical point:
+\begin{equation*}
+\nabla_{\mathbf{x}} E(\mathbf{x}) = \mathbf{0} \quad \Rightarrow \quad A\mathbf{x} - \mathbf{b} = \mathbf{0}
+\end{equation*}
+
+The minimum occurs when:
+\begin{equation*}
+\boxed{A\mathbf{x}^* = \mathbf{b}}
+\end{equation*}
+
+If $A$ is invertible, the unique minimum is:
+\begin{equation*}
+\boxed{\mathbf{x}^* = A^{-1}\mathbf{b}}
+\end{equation*}
+
+Hessian matrix:
+\begin{equation*}
+H = \nabla^2_{\mathbf{x}} E(\mathbf{x}) = A
+\end{equation*}
+
+Since $A$ is positive-semidefinite by assumption, all eigenvalues are non-negative, confirming that this critical point is a minimum.
+
+\subsubsection*{Geometric Interpretation}
+
+The quadratic functional $E(\mathbf{x})$ has the following geometric properties:
+
+\begin{itemize}
+    \item \textbf{Shape}: $E(\mathbf{x})$ forms a \textbf{paraboloid}. The function curves upward from its minimum point.
+    
+    \item \textbf{Curvature}: The matrix $A$ determines the curvature of this paraboloid. The eigenvalues of $A$ control how steep the bowl is in different directions, while the eigenvectors determine the principal axes.
+    
+    \item \textbf{Minimum Point}: The point $\mathbf{x}^* = A^{-1}\mathbf{b}$ represents the bottom of the bowl, where the function achieves its minimum value. This is the unique point where the gradient vanishes.
+    
+    \item \textbf{Gradient Direction}: At any point $\mathbf{x}$, the gradient $\nabla E(\mathbf{x}) = A\mathbf{x} - \mathbf{b}$ points in the direction of steepest ascent (perpendicular to level sets). The negative gradient points toward the minimum, which is the basis for gradient descent algorithms.
+\end{itemize}
+
+\subsection*{Part (ii): Solve $A\mathbf{x} = \mathbf{b}$}
+
+\subsubsection*{Given System}
+Given the $2 \times 2$ system:
+\begin{equation*}
+A = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}, \quad \mathbf{b} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}
+\end{equation*}
+
+\subsubsection*{Matrix Inversion}
+
+We compute the determinant of $A$:
+\begin{equation*}
+\det(A) = (2)(1) - (-1)(-1) = 2 - 1 = 1
+\end{equation*}
+
+Since $\det(A) = 1 \neq 0$, the matrix $A$ is invertible. For a $2 \times 2$ matrix:
+\begin{equation*}
+\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}
+\end{equation*}
+
+Therefore:
+\begin{equation*}
+A^{-1} = \frac{1}{1} \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}
+\end{equation*}
+
+Now we solve for $\mathbf{x}$:
+\begin{equation*}
+\mathbf{x} = A^{-1}\mathbf{b} = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} \begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 1(1) + 1(1) \\ 1(1) + 2(1) \end{pmatrix} = \boxed{\begin{pmatrix} 2 \\ 3 \end{pmatrix}}
+\end{equation*}
+
+\subsubsection*{Verification}
+We verify our solution by substituting back into the original equation:
+\begin{equation*}
+A\mathbf{x} = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix} \begin{pmatrix} 2 \\ 3 \end{pmatrix} = \begin{pmatrix} 2(2) + (-1)(3) \\ (-1)(2) + 1(3) \end{pmatrix} = \begin{pmatrix} 4 - 3 \\ -2 + 3 \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \end{pmatrix} = \mathbf{b}
+\end{equation*}
+
+\subsubsection*{Connection with Part (i)}
+\begin{itemize}
+    \item Minimizing the quadratic functional $E(\mathbf{x})$ is exactly equivalent to solving the linear system $A\mathbf{x} = \mathbf{b}$. The solution $\mathbf{x} = (2, 3)^T$ is the point where $E(\mathbf{x})$ achieves its minimum value.
+    
+    \item The matrix $A$ is positive-definite because its eigenvalues are $\lambda_1 = \frac{3 + \sqrt{5}}{2} \approx 2.618$ and $\lambda_2 = \frac{3 - \sqrt{5}}{2} \approx 0.382$ both positive. This guarantees a unique minimum.
+    
+    \item The point $(2, 3)$ lies at the bottom of the paraboloid defined by $E(\mathbf{x})$. At this point, the gradient is zero and the function value is minimized.
+\end{itemize}
+
+\end{document}
