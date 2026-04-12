@@ -1,0 +1,84 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{booktabs}
+\geometry{a4paper, margin=1in}
+\title{Homework 5\\DSCI 311 - Statistical Machine Learning 2}
+\author{Khang Nguyen}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{Activity 2: Multivariate Gaussian Density}
+
+\subsection*{Problem Statement}
+
+Given the Multivariate Gaussian Density:
+\begin{equation*}
+p(x;\,\mu,\Sigma) = \frac{1}{(2\pi)^{n/2}|\Sigma|^{1/2}}\exp\!\left\{-\frac{1}{2}(x-\mu)^\top\Sigma^{-1}(x-\mu)\right\}
+\end{equation*}
+
+where $x$ is a vector in $\mathbb{R}^n$.
+
+\subsection*{Maximum Likelihood Estimate of $\mu$}
+
+Taking the gradient with respect to $\mu$:
+\begin{align*}
+\frac{\partial \ell}{\partial \mu} &= \sum_{i=1}^{N} \Sigma^{-1}(x_i - \mu) = \mathbf{0} \\
+\sum_{i=1}^{N}(x_i - \mu) &= \mathbf{0}\\
+\sum_{i=1}^{N} x_i &= N\mu
+\end{align*}
+
+\begin{equation*}
+\boxed{\hat{\mu}_{\text{MLE}} = \frac{1}{N}\sum_{i=1}^{N} x_i}
+\end{equation*}
+
+\subsection*{Maximum Likelihood Estimate of $\Sigma$}
+
+Taking the gradient with respect to $\Sigma$:
+
+\begin{align*}
+\frac{\partial \ell}{\partial \Sigma} &= -\frac{N}{2}\Sigma^{-\top} + \frac{1}{2}\sum_{i=1}^{N}\Sigma^{-\top}(x_i - \hat{\mu})(x_i - \hat{\mu})^\top\Sigma^{-\top} = 0 \\
+N\Sigma &= \sum_{i=1}^{N}(x_i - \hat{\mu})(x_i - \hat{\mu})^\top
+\end{align*}
+
+\begin{equation*}
+\boxed{\hat{\Sigma}_{\text{MLE}} = \frac{1}{N}\sum_{i=1}^{N}(x_i - \hat{\mu})(x_i - \hat{\mu})^\top}
+\end{equation*}
+
+\subsection*{Numerical Result}
+
+The MLE formulas were applied in Python using $N = 500$ samples with $n = 3$ dimensions.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+ & Component 1 & Component 2 & Component 3 \\
+\midrule
+True $\mu$      & $1.0000$ & $-2.0000$ & $0.5000$ \\
+MLE $\hat{\mu}$ & $0.9689$ & $-2.2168$ & $0.3361$ \\
+\bottomrule
+\end{tabular}
+\caption{True vs.\ estimated $\hat{\mu}$.}
+\label{tab:mu}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lc}
+\toprule
+Quantity & Error \\
+\midrule
+$\|\hat{\mu} - \mu_{\text{true}}\|_2$         & $0.2736$ \\
+$\|\hat{\Sigma} - \Sigma_{\text{true}}\|_F$   & $0.7693$ \\
+\bottomrule
+\end{tabular}
+\caption{Estimation errors.}
+\label{tab:err}
+\end{table}
+
+\end{document}
