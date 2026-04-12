@@ -1,0 +1,117 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{graphicx}
+\geometry{a4paper, margin=1in}
+\title{Assignment 4\\DSCI 311 - Statistical Machine Learning 2}
+\author{Khang Nguyen}
+\date{\today}
+\begin{document}
+\maketitle
+
+\section*{Activity 1: N-Sphere Fitting}
+
+\subsection*{Part (A): Objective Function}
+Given $m$ data points $\mathbf{a}_1, \mathbf{a}_2, \ldots, \mathbf{a}_m \in \mathbb{R}^{n+1}$, we want to fit an n-sphere defined by:
+\begin{equation*}
+S_n(\mathbf{x}, r) = \{ \mathbf{y} \in \mathbb{R}^{n+1} : \|\mathbf{y} - \mathbf{x}\|_2^2 = r^2 \}
+\end{equation*}
+where $\mathbf{x} \in \mathbb{R}^{n+1}$ is the center and $r$ is the radius.
+
+The objective function minimizes the sum of squared residuals:
+
+\begin{equation*}
+f(\mathbf{x}, r) = \sum_{i=1}^{m} \left( \|\mathbf{a}_i - \mathbf{x}\|_2 - r \right)^2
+\end{equation*}
+
+where $\mathbf{x}$ is the center to estimate, $r > 0$ is the radius to estimate, and $\|\mathbf{a}_i - \mathbf{x}\|_2$ is the Euclidean distance from point $i$ to the center.
+
+\subsection*{Part (B): Generate Dataset DAT$_A$}
+Generating $m = 50$ random points on a 1-sphere (circle) with:
+\begin{itemize}
+    \item Center: $\mathbf{x} = [5, -7]$
+    \item Radius: $r = 3$
+\end{itemize}
+
+\textbf{Method:} First, generate random points from a standard normal distribution in $\mathbb{R}^2$. Then normalize each point to the unit sphere to get $\mathbf{u}_i$. Finally, scale by the radius and shift to the center.
+
+\subsection*{Part (C): Python Script for DAT$_A$}
+Using \texttt{scipy.optimize.minimize} to find the optimal parameters $\mathbf{x}^*$ and $r^*$.
+
+\textbf{Algorithm:} Treat $\mathbf{x}_0$ as the mean of all data points and $r_0$ as the average distance from $\mathbf{x}_0$. Then minimize the objective function with the constraint that $r > 0$.
+
+\textbf{Results:}
+\begin{itemize}
+    \item Estimated center: $[4.99999999, -7.00000000]$
+    \item Estimated radius: $3.000000$
+\end{itemize}
+
+\subsection*{Part (D): Verification and Visualization}
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Parameter} & \textbf{Original} & \textbf{Estimated} & \textbf{Error} \\
+\hline
+Center $x_1$ & 5.0000 & 4.99999999 & $9.31 \times 10^{-9}$ \\
+Center $x_2$ & -7.0000 & -7.00000000 & -- \\
+Radius $r$ & 3.0000 & 3.000000 & $4.74 \times 10^{-9}$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection*{Did we get exactly the same numbers?}
+Almost the same. The small differences are due to rounding errors and optimization converging.
+
+\subsection*{Part (E): Generate Dataset DAT$_B$}
+
+Generateing $m = 800$ random points on a 6-sphere with:
+\begin{itemize}
+    \item Center: $\mathbf{x} = [1, 1, 1, 1, 1, 1, 1]$
+    \item Radius: $r = 4$
+\end{itemize}
+
+\subsection*{Part (F): Python Script for DAT$_B$}
+
+\textbf{Results:}
+\begin{itemize}
+    \item Estimated center: $[1.00000000, 0.99999999, 1.00000000, 1.00000000,$ 
+    
+    $1.00000000, 0.99999999, 0.99999999]$
+    \item Estimated radius: $4.000000$
+\end{itemize}
+
+\subsection*{Part (G): Verification and Visualization}
+
+\begin{center}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Parameter} & \textbf{Original} & \textbf{Estimated} \\
+\hline
+Center (all 7 components) & 1.0000 & $\approx$ 1.0000 \\
+Radius $r$ & 4.0000 & 4.000000 \\
+\hline
+Center Error (L2 norm) & \multicolumn{2}{c|}{$1.75 \times 10^{-8}$} \\
+Radius Error & \multicolumn{2}{c|}{$4.85 \times 10^{-9}$} \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection*{Did we get exactly the same numbers?}
+Nearly identical. This is because of rounding limits and the optimization convergence. The higher dimensionality doesn't increase the errors since the data has no noise.
+
+\subsubsection*{Visualization for High-Dimensional}
+
+\begin{enumerate}
+    \item \textbf{Pairwise 2D Projections:} Plot all ${7 \choose 2} = 21$ pairs of dimensions. Each plot shows a 2D slice of the sphere.
+    
+    \item \textbf{Distance Distribution Histogram}
+
+    \item \textbf{PCA Projection}
+
+    \item \textbf{Statistical Summary}
+\end{enumerate}
+
+\end{document}
